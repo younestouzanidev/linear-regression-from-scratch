@@ -29,6 +29,6 @@ python multiple_linear_regression.py
 - [x] Implement Feature Normalization (Z-score scaling)
 - [x] Implement Polynomial Feature generation
 - [ ] Add `predict()` helper (reusing training $\mu, \sigma$) and `NaN`/divergence check
-- [ ] Apply the same single-pass gradient optimization and hyperparameter signature to `multiple_linear_regression.py`
+- [x] Apply the same single-pass gradient optimization and hyperparameter signature to `multiple_linear_regression.py`
 - [ ] Implement Logistic Regression (classification) & L2 Regularization
 - [ ] Write a C extension for gradient computation
