@@ -18,36 +18,21 @@ def compute_cost(x, y, w, b) :
     return final_cost
 
 
-def gradient_descent(x, y) :
+def gradient_descent(x, y, rate=0.1, max_iterations=50000, epsilon=1e-5) :
     w=0
     b=0
-    rate = 0.1
     m = x.shape[0];
 
-    # Partial derivative of jwb by w
-    def derivative_w(x,y,w,b,m):
-        # model function
-        f_wb = w*x + b
-        sum_formula = (f_wb - y)*x
-        sigma_sum = np.sum(sum_formula)
-        derivative_w = sigma_sum/m
-        return derivative_w
-    
-    # Partial derivative of jwb by b
-    def derivative_b(x,y,w,b,m):
-        # model function
-        f_wb = w*x + b
-        sum_formula = (f_wb - y)
-        sigma_sum = np.sum(sum_formula)
-        derivative_b = sigma_sum/m
-        return derivative_b
+    #Partial derivatives
+    def compute_gradients(x, y, w, b, m):
+        err = (w * x + b) - y
+        dw = np.sum(err * x) / m
+        db = np.sum(err) / m
+        return dw, db
 
+    dw,db = compute_gradients(x, y, w, b, m)
 
     iterations = 0
-    max_iterations = 50000
-    epsilon = 1e-5
-    dw = derivative_w(x, y, w, b, m)
-    db = derivative_b(x, y, w, b, m)
 
     while (abs(dw) > epsilon or abs(db) > epsilon) and iterations < max_iterations:
         
@@ -55,16 +40,16 @@ def gradient_descent(x, y) :
         b = b - rate * db
 
         # 3. REFRESH dw and db for the next check!
-        dw = derivative_w(x, y, w, b, m)
-        db = derivative_b(x, y, w, b, m)
+        dw,db = compute_gradients(x, y, w, b, m)
         iterations += 1
 
-    if iterations >= max_iterations : print("Reached max iterations before converging : learning rate is too small")
-    else : print(f"Converged succesfully in {iterations} steps")    
+    if iterations >= max_iterations: print(f"Reached max iterations ({max_iterations}) before converging. Try adjusting rate, max_iterations, or epsilon.")
+    else : print(f"Converged successfully in {iterations} steps")    
 
     final_cost = compute_cost(x, y, w, b)
 
     return w, b, final_cost
+
 
 
 final_w, final_b, final_cost = gradient_descent(x_train, y_train)
