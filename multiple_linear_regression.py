@@ -40,7 +40,7 @@ def compute_cost(x, y, w, b):
 
 def gradient_descent(x, y, rate=0.1, max_iterations=50000, epsilon=1e-5):
     w = np.zeros(x.shape[1])
-    b = 0
+    b = np.mean(y)
     m = x.shape[0]
 
     def compute_gradients(x, y, w, b, m):
@@ -67,6 +67,6 @@ def gradient_descent(x, y, rate=0.1, max_iterations=50000, epsilon=1e-5):
     return w, b, final_cost
 
 
-x_norm, mean, std_dev = zscore_normalize(houses)
+x_norm, mean, std_dev = zscore_normalize(houses_hybrid)
 w, b, cost = gradient_descent(x_norm, prices)
 print("w:", w, "\nb:", b, "\ncost:", cost)
